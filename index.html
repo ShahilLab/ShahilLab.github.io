@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mohomed Shahil — System &amp; Network Administrator</title>
+<meta name="description" content="Portfolio of Mohomed Shahil, System &amp; Network Administrator specializing in network security, threat detection and incident response.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#151f29;
+    --ink-soft:#26333f;
+    --paper:#eef1f2;
+    --paper-raised:#ffffff;
+    --accent:#3e6690;
+    --accent-soft:#c9dae8;
+    --gold:#b3872f;
+    --muted:#5c6672;
+    --line:#d3d9dc;
+    --mono: 'IBM Plex Mono', monospace;
+    --serif: 'Fraunces', serif;
+    --sans: 'Inter', sans-serif;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+  img{max-width:100%;display:block;}
+
+  ::selection{background:var(--accent-soft);}
+
+  :focus-visible{
+    outline:2px solid var(--accent);
+    outline-offset:3px;
+  }
+
+  .wrap{
+    max-width:1080px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  /* ---------- NAV ---------- */
+  header.site{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:rgba(238,241,242,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:18px 32px;
+    max-width:1080px;
+    margin:0 auto;
+  }
+  .brand{
+    font-family:var(--mono);
+    font-size:0.85rem;
+    letter-spacing:0.02em;
+    color:var(--ink);
+    text-decoration:none;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .brand .dot{
+    width:8px;height:8px;border-radius:50%;
+    background:var(--gold);
+    box-shadow:0 0 0 3px rgba(179,135,47,0.15);
+  }
+  nav.links{
+    display:flex;
+    gap:28px;
+    font-size:0.92rem;
+  }
+  nav.links a{
+    text-decoration:none;
+    color:var(--muted);
+    position:relative;
+    padding:4px 0;
+  }
+  nav.links a:hover{color:var(--ink);}
+  nav.links a::after{
+    content:'';
+    position:absolute;
+    left:0;bottom:0;
+    width:0%;
+    height:1px;
+    background:var(--accent);
+    transition:width .25s ease;
+  }
+  nav.links a:hover::after{width:100%;}
+  .nav-toggle{display:none;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:96px 0 64px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.15fr 0.85fr;
+    gap:48px;
+    align-items:center;
+  }
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:0.78rem;
+    color:var(--accent);
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:22px;
+  }
+  .eyebrow::before{
+    content:'';
+    width:22px;height:1px;
+    background:var(--accent);
+    display:inline-block;
+  }
+  h1.name{
+    font-family:var(--serif);
+    font-weight:600;
+    font-size:clamp(2.4rem, 5.2vw, 4.1rem);
+    line-height:1.03;
+    margin:0 0 14px;
+    letter-spacing:-0.01em;
+  }
+  .role{
+    font-family:var(--sans);
+    font-weight:500;
+    font-size:1.2rem;
+    color:var(--ink-soft);
+    margin:0 0 26px;
+  }
+  .terminal-line{
+    font-family:var(--mono);
+    font-size:0.86rem;
+    color:var(--muted);
+    background:var(--paper-raised);
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:10px 14px;
+    display:inline-block;
+    margin-bottom:26px;
+  }
+  .terminal-line .prompt{color:var(--gold);}
+  .terminal-line .cmd{color:var(--ink);}
+  .cursor{
+    display:inline-block;
+    width:7px;height:1em;
+    background:var(--accent);
+    margin-left:4px;
+    vertical-align:middle;
+    animation:blink 1.1s step-end infinite;
+  }
+  @keyframes blink{50%{opacity:0;}}
+
+  .lede{
+    font-size:1.05rem;
+    color:var(--ink-soft);
+    max-width:52ch;
+    margin:0 0 32px;
+  }
+  .hero-cta{
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+  }
+  .btn{
+    font-family:var(--sans);
+    font-weight:600;
+    font-size:0.92rem;
+    padding:13px 24px;
+    border-radius:6px;
+    text-decoration:none;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .btn-primary{
+    background:var(--ink);
+    color:var(--paper);
+  }
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 8px 18px rgba(21,31,41,0.18);}
+  .btn-ghost{
+    background:transparent;
+    color:var(--ink);
+    border:1px solid var(--line);
+  }
+  .btn-ghost:hover{border-color:var(--accent); color:var(--accent); transform:translateY(-2px);}
+
+  /* network signature graphic */
+  .netviz{
+    width:100%;
+    aspect-ratio:1/1;
+    max-height:380px;
+  }
+  .netviz .node{fill:var(--paper-raised); stroke:var(--accent); stroke-width:1.4;}
+  .netviz .node-core{fill:var(--ink); stroke:var(--gold); stroke-width:1.6;}
+  .netviz .edge{stroke:var(--line); stroke-width:1.2;}
+  .netviz .edge-active{stroke:var(--accent); stroke-width:1.3; stroke-dasharray:4 4;
+    animation:dash 6s linear infinite;}
+  .netviz text{font-family:var(--mono); font-size:9px; fill:var(--muted);}
+  @keyframes dash{to{stroke-dashoffset:-80;}}
+
+  /* ---------- SECTION SHELL ---------- */
+  section{
+    padding:76px 0;
+    border-top:1px solid var(--line);
+  }
+  .sec-head{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:24px;
+    margin-bottom:44px;
+    flex-wrap:wrap;
+  }
+  .sec-tag{
+    font-family:var(--mono);
+    font-size:0.76rem;
+    color:var(--accent);
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+  }
+  h2.sec-title{
+    font-family:var(--serif);
+    font-weight:600;
+    font-size:clamp(1.7rem, 3vw, 2.3rem);
+    margin:6px 0 0;
+  }
+  .sec-note{
+    font-family:var(--mono);
+    font-size:0.78rem;
+    color:var(--muted);
+    white-space:nowrap;
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:56px;
+  }
+  .about-grid p{
+    color:var(--ink-soft);
+    font-size:1.02rem;
+    margin:0 0 18px;
+  }
+  .about-facts{
+    list-style:none;
+    margin:0;padding:0;
+    border-top:1px solid var(--line);
+  }
+  .about-facts li{
+    display:flex;
+    justify-content:space-between;
+    padding:14px 0;
+    border-bottom:1px solid var(--line);
+    font-size:0.94rem;
+  }
+  .about-facts span:first-child{
+    font-family:var(--mono);
+    color:var(--muted);
+    font-size:0.8rem;
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+  }
+  .about-facts a{text-decoration:none; color:var(--accent); font-weight:600;}
+  .about-facts a:hover{text-decoration:underline;}
+
+  /* ---------- TIMELINE (education) ---------- */
+  .timeline{
+    position:relative;
+    padding-left:32px;
+    border-left:1px solid var(--line);
+  }
+  .tl-item{
+    position:relative;
+    padding-bottom:40px;
+  }
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item::before{
+    content:'';
+    position:absolute;
+    left:-37.5px;
+    top:4px;
+    width:11px;height:11px;
+    border-radius:50%;
+    background:var(--paper-raised);
+    border:2px solid var(--accent);
+  }
+  .tl-date{
+    font-family:var(--mono);
+    font-size:0.78rem;
+    color:var(--gold);
+    letter-spacing:0.03em;
+  }
+  .tl-title{
+    font-family:var(--serif);
+    font-size:1.25rem;
+    font-weight:600;
+    margin:4px 0 4px;
+  }
+  .tl-sub{
+    color:var(--muted);
+    font-size:0.94rem;
+  }
+
+  /* ---------- PROJECTS (case files) ---------- */
+  .cases{
+    display:grid;
+    gap:22px;
+  }
+  .case{
+    background:var(--paper-raised);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:30px 32px;
+    transition:border-color .2s ease, transform .2s ease;
+  }
+  .case:hover{border-color:var(--accent); transform:translateY(-3px);}
+  .case-head{
+    display:flex;
+    align-items:baseline;
+    gap:14px;
+    flex-wrap:wrap;
+    margin-bottom:10px;
+  }
+  .case-id{
+    font-family:var(--mono);
+    font-size:0.78rem;
+    color:var(--accent);
+    background:var(--accent-soft);
+    padding:3px 9px;
+    border-radius:4px;
+  }
+  .case-title{
+    font-family:var(--serif);
+    font-weight:600;
+    font-size:1.25rem;
+    margin:0;
+  }
+  .case ul{
+    margin:14px 0 18px;
+    padding-left:20px;
+    color:var(--ink-soft);
+    font-size:0.95rem;
+  }
+  .case li{margin-bottom:7px;}
+  .tags{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  .tag{
+    font-family:var(--mono);
+    font-size:0.72rem;
+    color:var(--muted);
+    border:1px solid var(--line);
+    padding:4px 9px;
+    border-radius:20px;
+  }
+
+  /* ---------- SKILLS ---------- */
+  .skills-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:48px;
+  }
+  .skill-col h3{
+    font-family:var(--mono);
+    font-size:0.8rem;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin:0 0 18px;
+  }
+  .chip-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+  .chip{
+    font-size:0.9rem;
+    padding:9px 16px;
+    background:var(--paper-raised);
+    border:1px solid var(--line);
+    border-radius:24px;
+  }
+  .chip.tech{
+    font-family:var(--mono);
+    font-size:0.82rem;
+  }
+  .chip.tech:hover{border-color:var(--accent); color:var(--accent);}
+
+  .langs{
+    margin-top:44px;
+    display:flex;
+    gap:30px;
+    flex-wrap:wrap;
+  }
+  .lang-item{
+    font-family:var(--mono);
+    font-size:0.85rem;
+    color:var(--muted);
+  }
+  .lang-item b{color:var(--ink); font-family:var(--sans); font-weight:600;}
+
+  /* ---------- CONTACT ---------- */
+  .contact-wrap{
+    display:grid;
+    grid-template-columns:1.2fr 0.8fr;
+    gap:48px;
+    align-items:start;
+  }
+  .contact-copy p{
+    color:var(--ink-soft);
+    max-width:48ch;
+  }
+  .contact-list{
+    list-style:none;
+    margin:0;padding:0;
+  }
+  .contact-list li{
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:16px 18px;
+    margin-bottom:12px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:var(--paper-raised);
+  }
+  .contact-list .k{
+    font-family:var(--mono);
+    font-size:0.75rem;
+    color:var(--muted);
+    text-transform:uppercase;
+  }
+  .contact-list a{
+    text-decoration:none;
+    font-weight:600;
+    color:var(--ink);
+  }
+  .contact-list a:hover{color:var(--accent);}
+
+  footer{
+    padding:32px 0 48px;
+    text-align:center;
+    font-family:var(--mono);
+    font-size:0.78rem;
+    color:var(--muted);
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:820px){
+    .hero-grid{grid-template-columns:1fr;}
+    .netviz{max-width:260px; margin:0 auto;}
+    .about-grid{grid-template-columns:1fr;}
+    .skills-grid{grid-template-columns:1fr;}
+    .contact-wrap{grid-template-columns:1fr;}
+    nav.links{
+      position:fixed;
+      top:64px; right:0;
+      background:var(--paper-raised);
+      flex-direction:column;
+      width:220px;
+      padding:18px;
+      border:1px solid var(--line);
+      border-radius:0 0 0 10px;
+      transform:translateX(100%);
+      transition:transform .25s ease;
+    }
+    nav.links.open{transform:translateX(0);}
+    .nav-toggle{
+      display:inline-flex;
+      background:none;
+      border:1px solid var(--line);
+      border-radius:6px;
+      padding:8px 10px;
+      cursor:pointer;
+      font-family:var(--mono);
+    }
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="nav-inner">
+    <a class="brand" href="#top"><span class="dot"></span>SHAHIL // SYSADMIN</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">menu</button>
+    <nav class="links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#education">Education</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" style="border-top:none;">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">status: open to work</div>
+        <h1 class="name">Mohomed Shahil</h1>
+        <p class="role">System &amp; Network Administrator</p>
+        <div class="terminal-line">
+          <span class="prompt">shahil@infosec:~$</span> <span class="cmd">whoami --focus</span> → threat detection, network security, incident response<span class="cursor"></span>
+        </div>
+        <p class="lede">Recent HND graduate in Forensics &amp; Cyber Security with a hands-on foundation in network administration, system monitoring and IT support — built across VLAN segmentation, IDS deployment and SIEM monitoring labs.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#projects">View projects</a>
+          <a class="btn btn-ghost" href="#contact">Get in touch</a>
+        </div>
+      </div>
+      <div>
+        <svg class="netviz" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram of a network with a central administrator node connected to detection, monitoring and response nodes">
+          <line class="edge edge-active" x1="150" y1="150" x2="150" y2="55"/>
+          <line class="edge edge-active" x1="150" y1="150" x2="240" y2="105"/>
+          <line class="edge" x1="150" y1="150" x2="240" y2="200"/>
+          <line class="edge edge-active" x1="150" y1="150" x2="150" y2="248"/>
+          <line class="edge" x1="150" y1="150" x2="60" y2="200"/>
+          <line class="edge edge-active" x1="150" y1="150" x2="60" y2="105"/>
+
+          <circle class="node-core" cx="150" cy="150" r="20"/>
+          <text x="150" y="154" text-anchor="middle" fill="#eef1f2" style="font-weight:600;">ADM</text>
+
+          <circle class="node" cx="150" cy="55" r="15"/>
+          <text x="150" y="34" text-anchor="middle">IDS</text>
+
+          <circle class="node" cx="240" cy="105" r="15"/>
+          <text x="256" y="98" text-anchor="start">SIEM</text>
+
+          <circle class="node" cx="240" cy="200" r="13"/>
+          <text x="256" y="204" text-anchor="start">DNS</text>
+
+          <circle class="node" cx="150" cy="248" r="15"/>
+          <text x="150" y="272" text-anchor="middle">LOG</text>
+
+          <circle class="node" cx="60" cy="200" r="13"/>
+          <text x="44" y="204" text-anchor="end">DHCP</text>
+
+          <circle class="node" cx="60" cy="105" r="15"/>
+          <text x="44" y="98" text-anchor="end">VLAN</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-tag">01 · Profile</div>
+          <h2 class="sec-title">About</h2>
+        </div>
+        <div class="sec-note">Kurunegala, Sri Lanka</div>
+      </div>
+      <div class="about-grid">
+        <div>
+          <p>I'm a recent HND graduate in Forensics and Cyber Security, building a career around keeping networks running and keeping them safe. My coursework and personal labs span L2/L3 networking, virtualization, threat detection and incident response.</p>
+          <p>I like the analyst's workflow: detect, investigate, report. Whether it's segmenting a VLAN, tuning an IDS rule, or reading a packet capture line by line, I care about understanding exactly what happened on the wire — and documenting it clearly enough that someone else could act on it.</p>
+        </div>
+        <ul class="about-facts">
+          <li><span>Role</span><span>System &amp; Network Administrator</span></li>
+          <li><span>Location</span><span>Kurunegala, Sri Lanka</span></li>
+          <li><span>Email</span><a href="mailto:shakir.infosec@gmail.com">shakir.infosec@gmail.com</a></li>
+          <li><span>Phone</span><span>+94 71 378 6262</span></li>
+          <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/mohomed-shahil-9643802b1" target="_blank" rel="noopener">mohomed-shahil</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-tag">02 · Background</div>
+          <h2 class="sec-title">Education</h2>
+        </div>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-date">2023 — 2025</div>
+          <div class="tl-title">Higher National Diploma in Forensics and Cyber Security</div>
+          <div class="tl-sub">ESOFT Metro Campus</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">2022</div>
+          <div class="tl-title">G.C.E Advanced Level — Engineering Technology</div>
+          <div class="tl-sub">CWW Kannangara National School, Kurunegala</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-tag">03 · Case Files</div>
+          <h2 class="sec-title">Projects</h2>
+        </div>
+        <div class="sec-note">3 labs documented</div>
+      </div>
+      <div class="cases">
+
+        <article class="case">
+          <div class="case-head">
+            <span class="case-id">CASE-01</span>
+            <h3 class="case-title">Network Traffic Analysis &amp; Threat Detection Lab</h3>
+          </div>
+          <ul>
+            <li>Built and administered an isolated virtual lab in VirtualBox, configuring Layer 2/Layer 3 networking, subnetting and IP addressing on a private network.</li>
+            <li>Configured and troubleshot DNS and DHCP services, and implemented VLAN segmentation to control broadcast domains and traffic flow.</li>
+            <li>Deployed Snort IDS on Kali Linux with custom detection rules for port scans and ICMP sweeps, validated via Wireshark packet analysis.</li>
+            <li>Simulated a real network attack using Nmap and confirmed real-time detection.</li>
+            <li>Documented findings in a structured incident report covering timeline, root cause and remediation steps.</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">VirtualBox</span><span class="tag">Snort IDS</span><span class="tag">Kali Linux</span><span class="tag">Wireshark</span><span class="tag">Nmap</span><span class="tag">VLAN</span>
+          </div>
+        </article>
+
+        <article class="case">
+          <div class="case-head">
+            <span class="case-id">CASE-02</span>
+            <h3 class="case-title">Home Network Monitoring &amp; Basic SIEM Setup</h3>
+          </div>
+          <ul>
+            <li>Deployed a SIEM environment using Wazuh to collect and monitor logs from personal devices running Windows OS.</li>
+            <li>Created custom alerts for new device connections and suspicious login attempts.</li>
+            <li>Practised remote system access and log management, building familiarity with event correlation and threat detection workflows.</li>
+            <li>Diagnosed and resolved software issues within virtualized environments, keeping monitoring tools stable.</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">Wazuh</span><span class="tag">SIEM</span><span class="tag">Windows</span><span class="tag">Log Management</span>
+          </div>
+        </article>
+
+        <article class="case">
+          <div class="case-head">
+            <span class="case-id">CASE-03</span>
+            <h3 class="case-title">Malware Traffic Analysis Lab</h3>
+          </div>
+          <ul>
+            <li>Analysed real-world malware packet captures (pcap files) using Wireshark to reconstruct attack timelines.</li>
+            <li>Identified suspicious DNS requests, unusual IP connections and malware beaconing behaviour across multiple samples.</li>
+            <li>Documented findings in structured mini incident reports, practising the analyst workflow of detect → investigate → report.</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">Wireshark</span><span class="tag">PCAP</span><span class="tag">Malware Analysis</span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-tag">04 · Toolkit</div>
+          <h2 class="sec-title">Skills</h2>
+        </div>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-col">
+          <h3>Technical</h3>
+          <div class="chip-row">
+            <span class="chip tech">Python</span>
+            <span class="chip tech">Bash Scripting</span>
+            <span class="chip tech">SIEM Tools</span>
+            <span class="chip tech">Kali Linux</span>
+            <span class="chip tech">Threat Detection &amp; Analysis</span>
+            <span class="chip tech">Incident Response</span>
+            <span class="chip tech">Intrusion Detection (IDS)</span>
+          </div>
+        </div>
+        <div class="skill-col">
+          <h3>Soft Skills</h3>
+          <div class="chip-row">
+            <span class="chip">Project Management</span>
+            <span class="chip">Teamwork</span>
+            <span class="chip">Time Management</span>
+            <span class="chip">Effective Leadership</span>
+            <span class="chip">Communication</span>
+            <span class="chip">Critical Thinking</span>
+          </div>
+        </div>
+      </div>
+      <div class="langs">
+        <div class="lang-item"><b>English</b> — fluent</div>
+        <div class="lang-item"><b>Sinhala</b> — fluent</div>
+        <div class="lang-item"><b>Tamil</b> — fluent</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap contact-wrap">
+      <div class="contact-copy">
+        <div class="sec-tag">05 · Contact</div>
+        <h2 class="sec-title">Let's talk</h2>
+        <p>Open to opportunities in system administration, network security and SOC / threat-detection roles. The fastest way to reach me is email or LinkedIn.</p>
+        <a class="btn btn-primary" href="mailto:shakir.infosec@gmail.com">Email me</a>
+      </div>
+      <ul class="contact-list">
+        <li><span class="k">Email</span><a href="mailto:shakir.infosec@gmail.com">shakir.infosec@gmail.com</a></li>
+        <li><span class="k">Phone</span><a href="tel:+94713786262">+94 71 378 6262</a></li>
+        <li><span class="k">LinkedIn</span><a href="https://www.linkedin.com/in/mohomed-shahil-9643802b1" target="_blank" rel="noopener">View profile</a></li>
+        <li><span class="k">Location</span><span>Kurunegala, Sri Lanka</span></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  © <span id="year"></span> Mohomed Shahil — Built with HTML &amp; CSS
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const toggle = document.getElementById('navToggle');
+  const links = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => {
+    const isOpen = links.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', isOpen);
+  });
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    links.classList.remove('open');
+    toggle.setAttribute('aria-expanded', 'false');
+  }));
+</script>
+
+</body>
+</html>
